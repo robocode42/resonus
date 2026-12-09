@@ -432,6 +432,9 @@
     "Auto-download on": "The toast that says it was turned on",
     "Auto-download off": "The toast that says it was turned off",
 
+    // ── The external badge ───────────────────────────────────────────────────
+    "Not in your library": "Read out for the cloud badge next to a title: the entry is not in the server's library, a proxy streams it from a music provider and you do not own it. \"Library\" is the server's collection, not the downloads on the phone",
+
     // ── Diagnostics ──────────────────────────────────────────────────────────
     "State": "Section header on the Diagnostics screen: what the app is doing at this moment, as opposed to the timings above it",
     "Counted": "Section header on the Diagnostics screen: things that happened and how many times",

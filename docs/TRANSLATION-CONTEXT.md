@@ -5,7 +5,7 @@
      `src/i18n/context.jsonc`, and where a string shows up is read off the
      code, so both are fixed at the source and this page follows. -->
 
-Every string the app can show, under the screen it shows up on. 1008 of them.
+Every string the app can show, under the screen it shows up on. 1009 of them.
 The second column is only filled in where the English is ambiguous on its own
 If one tripped you up and the column is empty, that is worth telling us, and
 the answer goes into `src/i18n/context.jsonc` where the next translator of the
@@ -182,6 +182,7 @@ you are actually typing into, which is easier than reading it here.
 | `Interviews` | Shelf heading: records of somebody being interviewed, usually the artist |
 | `Live` | Shelf heading: records of a performance in front of an audience. Not the verb, and not “currently playing” |
 | `Mixtapes` | Shelf heading: MusicBrainz's “Mixtape/Street”, promotional records with new material, common in rap and hip hop. Kept as-is where the term travels |
+| `Not in your library` | Read out for the cloud badge next to a title: the entry is not in the server's library, a proxy streams it from a music provider and you do not own it. "Library" is the server's collection, not the downloads on the phone |
 | `Play discography` | Play the lot, in order |
 | `Popular` | The artist's popular / top tracks |
 | `Rate` | Verb: give it stars. Used for a song and for an artist. Not "bitrate" |
@@ -210,6 +211,7 @@ you are actually typing into, which is easier than reading it here.
 | `Interviews` | Shelf heading: records of somebody being interviewed, usually the artist |
 | `Live` | Shelf heading: records of a performance in front of an audience. Not the verb, and not “currently playing” |
 | `Mixtapes` | Shelf heading: MusicBrainz's “Mixtape/Street”, promotional records with new material, common in rap and hip hop. Kept as-is where the term travels |
+| `Not in your library` | Read out for the cloud badge next to a title: the entry is not in the server's library, a proxy streams it from a music provider and you do not own it. "Library" is the server's collection, not the downloads on the phone |
 | `Remixes` | Shelf heading: records that are mostly remixed material. `Remixes` is widely used as-is in several languages; keep it if that is true of yours |
 | `Singles` | Shelf heading: records built around one song |
 | `Soundtracks` | Shelf heading: the music of a film, a series, a play or a game |
@@ -665,6 +667,7 @@ you are actually typing into, which is easier than reading it here.
 | `Artists` | A heading over a list of them, never a count |
 | `Clear all` | Throw away the whole list: the history, the queue, or what you searched for |
 | `Couldn't reach the server. Check your connection.` | Error on Home when the server does not answer at all |
+| `Not in your library` | Read out for the cloud badge next to a title: the entry is not in the server's library, a proxy streams it from a music provider and you do not own it. "Library" is the server's collection, not the downloads on the phone |
 | `Podcast` | The kind word: a search result's type and a show's metadata line. A noun, not the verb 'to broadcast' |
 | `Podcasts` | Shows kept on this phone, played from the address the publisher gives. Not something the music server stores |
 | `Recent searches` | What was searched for before, kept on the phone |

@@ -34,6 +34,7 @@ import { AlbumCard } from '@/components/AlbumCard';
 import { Cover } from '@/components/Cover';
 import { CoverViewer } from '@/components/CoverViewer';
 import { Dialog } from '@/components/Dialog';
+import { ExternalBadge } from '@/components/ExternalBadge';
 import { FavoriteButton } from '@/components/FavoriteButton';
 import { TopBarBackground } from '@/components/BarBlur';
 import { BackButton } from '@/components/BackButton';
@@ -728,9 +729,15 @@ export default function ArtistScreen() {
                 <Link key={a.id} href={`/artist/${a.id}`} asChild>
                   <Pressable style={styles.similar}>
                     <Cover uri={coverArtUrl( a.coverArt ?? a.id, COVER.thumb)} size={110} rounded />
-                    <Text style={styles.similarName} numberOfLines={1}>
-                      {a.name}
-                    </Text>
+                    {/* The cloud rides along with the name, and a name long
+                        enough to be cut gives way to it instead (the name's
+                        `flexShrink`). */}
+                    <View style={styles.similarNameRow}>
+                      <Text style={styles.similarName} numberOfLines={1}>
+                        {a.name}
+                      </Text>
+                      <ExternalBadge isExternal={a.isExternal} />
+                    </View>
                   </Pressable>
                 </Link>
               ))}
@@ -1056,11 +1063,14 @@ const styles = themed((colors) => ({
   },
   row: { paddingHorizontal: spacing.lg, gap: spacing.md },
   similar: { width: 110, alignItems: 'center', gap: spacing.xs },
+  similarNameRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   similarName: {
     color: colors.text,
     fontSize: fontSize.sm,
     fontWeight: '500',
     textAlign: 'center',
+    // Gives way to the badge instead of pushing it off the tile.
+    flexShrink: 1,
   },
   back: {
     width: 36,

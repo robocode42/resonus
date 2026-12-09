@@ -20,6 +20,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { COVER, coverArtUrl, getAppearsOn, getArtist, type Album } from '@/api/data';
 import { AlbumCard } from '@/components/AlbumCard';
 import { Cover } from '@/components/Cover';
+import { ExternalBadge } from '@/components/ExternalBadge';
 import { Message } from '@/components/Message';
 import { useT } from '@/i18n';
 import { splitArtistAlbums } from '@/lib/artistAlbums';
@@ -200,7 +201,14 @@ export default function DiscographyScreen() {
                     <Text style={styles.rowTitle} numberOfLines={1}>
                       {item.name}
                     </Text>
-                    {item.year ? <Text style={styles.rowSub}>{item.year}</Text> : null}
+                    {/* Same sub-line the shared `AlbumRow` puts its badges on,
+                        so the two list modes of one screen agree. */}
+                    {item.year || item.isExternal === true ? (
+                      <View style={styles.rowSubLine}>
+                        <ExternalBadge isExternal={item.isExternal} />
+                        {item.year ? <Text style={styles.rowSub}>{item.year}</Text> : null}
+                      </View>
+                    ) : null}
                   </View>
                 </Pressable>
               </Link>
@@ -238,5 +246,6 @@ const styles = themed((colors) => ({
   },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   rowTitle: { color: colors.text, fontSize: fontSize.md, fontWeight: '500' },
-  rowSub: { color: colors.textSecondary, fontSize: fontSize.xs, marginTop: 2 },
+  rowSubLine: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 2 },
+  rowSub: { color: colors.textSecondary, fontSize: fontSize.xs, flexShrink: 1 },
 }));

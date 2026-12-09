@@ -192,6 +192,14 @@ export interface Song {
    */
   unavailable?: boolean;
   /**
+   * The entry is not in the server's library: a proxy (Octo-Fiesta,
+   * sonicpipe) marks what it streams from a music provider rather than
+   * owns. Absent on local entries and on servers that do not send it, and
+   * absent is false: it is the one signal that tells an owned entry from a
+   * streamed one while a list mixes the two (see `ExternalBadge`).
+   */
+  isExternal?: boolean;
+  /**
    * Set by the app, never by a server: autoplay put this song in the queue to
    * keep it going after the album or playlist ran out. The player reads it to
    * stop announcing a source that stopped being true (#65). Marked song by
@@ -291,6 +299,12 @@ export interface Album {
    *  secondary release type would also say, and arrives without the tag. */
   isCompilation?: boolean;
   /**
+   * Not in the server's library: a proxy (Octo-Fiesta, sonicpipe) marks what
+   * it streams from a music provider rather than owns. Absent is false, same
+   * as on `Song`; the cloud badge reads it.
+   */
+  isExternal?: boolean;
+  /**
    * Parental advisory for the record as a whole (OpenSubsonic; same values as
    * the song's). Navidrome works it out from its tracks: one explicit track
    * makes the album explicit, and it only reads as clean when nothing on it is
@@ -335,6 +349,12 @@ export interface Artist {
    * come up empty.
    */
   userRating?: number;
+  /**
+   * Not in the server's library: a proxy (Octo-Fiesta, sonicpipe) marks what
+   * it streams from a music provider rather than owns. Absent is false, same
+   * as on `Song`; the cloud badge reads it.
+   */
+  isExternal?: boolean;
 }
 
 export interface Playlist {

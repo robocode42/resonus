@@ -17,6 +17,7 @@ import { colors, fontSize, lineHeight, radius, spacing, themed, useTheme } from 
 import { bump } from '@/lib/perfLog';
 import { Cover, useCoverRadius } from './Cover';
 import { ExplicitBadge, useExplicitBadge } from './ExplicitBadge';
+import { ExternalBadge } from './ExternalBadge';
 
 interface Props {
   song: Song;
@@ -54,6 +55,8 @@ export const SongCard = memo(function SongCard({
     ? !song.url && !song.localUri && !downloaded
     : !!song.unavailable;
   const explicit = useExplicitBadge(song.explicitStatus);
+  // The same question the badge asks, so the card lays itself out around it.
+  const external = song.isExternal === true;
   const corner = useCoverRadius(width);
   return (
     <Pressable
@@ -82,9 +85,10 @@ export const SongCard = memo(function SongCard({
       <Text style={[styles.title, isCurrent && { color: accent }]} numberOfLines={1}>
         {song.title}
       </Text>
-      {explicit || song.artist ? (
+      {explicit || external || song.artist ? (
         <View style={styles.subRow}>
           <ExplicitBadge status={song.explicitStatus} />
+          <ExternalBadge isExternal={song.isExternal} />
           {song.artist ? (
             <Text style={styles.artist} numberOfLines={1}>
               {song.artist}

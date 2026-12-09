@@ -19,6 +19,7 @@ import { DIM_OPACITY, fontSize, spacing, themed, useTheme } from '@/theme';
 import { bump } from '@/lib/perfLog';
 import { Cover } from './Cover';
 import { ExplicitBadge, useExplicitBadge } from './ExplicitBadge';
+import { ExternalBadge } from './ExternalBadge';
 
 interface Props {
   album: Album;
@@ -40,6 +41,8 @@ export function AlbumRow({ album, pinned, sub, dimmed, downloaded }: Props) {
   // the previous accent while the screen stays mounted.
   const { accent } = useTheme();
   const explicit = useExplicitBadge(album.explicitStatus);
+  // The same question the badge asks, so the row lays itself out around it.
+  const external = album.isExternal === true;
   const press = usePressFeedback();
   const line = sub ?? album.artist;
 
@@ -63,13 +66,14 @@ export function AlbumRow({ album, pinned, sub, dimmed, downloaded }: Props) {
             <Text style={styles.name} numberOfLines={1}>
               {album.name}
             </Text>
-            {line || pinned || explicit || downloaded ? (
+            {line || pinned || explicit || external || downloaded ? (
               <View style={styles.subLine}>
                 {downloaded ? <Icon name="arrow-down-circle" size={13} color={accent} /> : null}
                 {pinned ? (
                   <Icon name="pin" size={13} color={accent} />
                 ) : null}
                 <ExplicitBadge status={album.explicitStatus} />
+                <ExternalBadge isExternal={album.isExternal} />
                 {line ? (
                   <Text style={styles.sub} numberOfLines={1}>
                     {line}

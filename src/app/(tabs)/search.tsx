@@ -22,6 +22,7 @@ import { getRadioStations, type Album, type Artist } from '@/api/backend';
 import { AlbumCard } from '@/components/AlbumCard';
 import { Cover } from '@/components/Cover';
 import { EmptyState } from '@/components/EmptyState';
+import { ExternalBadge } from '@/components/ExternalBadge';
 import { Message } from '@/components/Message';
 import { OfflineIndicator } from '@/components/OfflineIndicator';
 import { SearchBox } from '@/components/SearchBox';
@@ -283,9 +284,14 @@ export default function SearchScreen() {
           size={artistSize}
           rounded
         />
-        <Text style={styles.artistName} numberOfLines={1}>
-          {artist.name}
-        </Text>
+        {/* The cloud rides along with the name, and a name long enough to be
+            cut gives way to it instead (the name's `flexShrink`). */}
+        <View style={styles.artistNameRow}>
+          <Text style={styles.artistName} numberOfLines={1}>
+            {artist.name}
+          </Text>
+          <ExternalBadge isExternal={artist.isExternal} />
+        </View>
       </Pressable>
     </Link>
   );
@@ -685,10 +691,13 @@ const styles = themed((colors) => ({
     alignItems: 'center',
     gap: spacing.xs,
   },
+  artistNameRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   artistName: {
     color: colors.text,
     fontSize: fontSize.sm,
     fontWeight: '500',
     textAlign: 'center',
+    // Gives way to the badge instead of pushing it off the tile.
+    flexShrink: 1,
   },
 }));

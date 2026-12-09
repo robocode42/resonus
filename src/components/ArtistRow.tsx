@@ -16,6 +16,7 @@ import { fontSize, spacing, themed } from '@/theme';
 import { bump } from '@/lib/perfLog';
 import { openArtistMenu } from './ArtistMenuSheet';
 import { Cover } from './Cover';
+import { ExternalBadge } from './ExternalBadge';
 
 export function ArtistRow({ artist, sub }: { artist: Artist; sub?: string }) {
   const coverSize = useSettings((s) => (s.listDensity === 'compact' ? 44 : 56));
@@ -39,9 +40,14 @@ export function ArtistRow({ artist, sub }: { artist: Artist; sub?: string }) {
         >
           <Cover uri={coverArtUrl(artist.coverArt ?? artist.id, COVER.thumb)} size={coverSize} rounded />
           <View style={styles.info}>
-            <Text style={styles.name} numberOfLines={1}>
-              {artist.name}
-            </Text>
+            {/* The cloud rides along with the name, and a name long enough to
+                be cut gives way to it instead (the name's `flexShrink`). */}
+            <View style={styles.nameRow}>
+              <Text style={styles.name} numberOfLines={1}>
+                {artist.name}
+              </Text>
+              <ExternalBadge isExternal={artist.isExternal} />
+            </View>
             <Text style={styles.sub}>{sub ?? albumsLabel(artist.albumCount ?? 0, lang)}</Text>
           </View>
         </Pressable>
@@ -53,6 +59,9 @@ export function ArtistRow({ artist, sub }: { artist: Artist; sub?: string }) {
 const styles = themed((colors) => ({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   info: { flex: 1 },
-  name: { color: colors.text, fontSize: fontSize.md, fontWeight: '500' },
+  nameRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  // `flexShrink` so a long name gives way to the badge instead of pushing it
+  // off the row.
+  name: { color: colors.text, fontSize: fontSize.md, fontWeight: '500', flexShrink: 1 },
   sub: { color: colors.textSecondary, fontSize: fontSize.xs, marginTop: 2 },
 }));

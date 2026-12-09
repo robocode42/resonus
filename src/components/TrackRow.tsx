@@ -31,6 +31,7 @@ import { usePressFeedback } from '@/hooks/usePressFeedback';
 import { bump } from '@/lib/perfLog';
 import { PlayingBars } from './PlayingBars';
 import { ExplicitBadge, useExplicitBadge } from './ExplicitBadge';
+import { ExternalBadge } from './ExternalBadge';
 import { FavoriteButton } from './FavoriteButton';
 
 interface Props {
@@ -228,6 +229,9 @@ function TrackRowBase({
     ? !song.localUri && !downloaded && !streamReachable(song)
     : !!song.unavailable;
   const explicit = useExplicitBadge(song.explicitStatus);
+  // The same question the badge asks, so the row lays itself out around it:
+  // an external entry with no artist of its own still gets its line.
+  const external = song.isExternal === true;
   // The language, so an episode's publish date reads the way the rest of the
   // screen does (see `formatEpisodeDate`).
   const lang = useSettings((s) => s.language);
@@ -450,7 +454,7 @@ function TrackRowBase({
             ) : null}
           </>
         ) : (
-          <>{downloaded || explicit || artistLine ? (
+          <>{downloaded || explicit || external || artistLine ? (
             <View style={styles.subRow}>
               {downloaded ? (
                 <Icon name="arrow-down-circle" size={13} color={colors.accent} />
@@ -459,6 +463,7 @@ function TrackRowBase({
                   is about the track, and an artist name long enough to be cut
                   would take the badge off the row with it. */}
               <ExplicitBadge status={song.explicitStatus} />
+              <ExternalBadge isExternal={song.isExternal} />
               {artistLine ? (
                 <Text style={styles.artist} numberOfLines={1}>
                   {artistLine}

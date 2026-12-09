@@ -10,6 +10,7 @@ import { fontSize, lineHeight, spacing, themed, useTheme } from '@/theme';
 import { bump } from '@/lib/perfLog';
 import { Cover } from './Cover';
 import { ExplicitBadge, useExplicitBadge } from './ExplicitBadge';
+import { ExternalBadge } from './ExternalBadge';
 
 interface Props {
   album: Album;
@@ -27,6 +28,8 @@ export const AlbumCard = memo(function AlbumCard({ album, width = 150, onPress }
   const cover = coverArtUrl(album.coverArt ?? album.id, COVER.card);
   const openMenu = useMediaMenu((s) => s.open);
   const explicit = useExplicitBadge(album.explicitStatus);
+  // The same question the badge asks, so the card lays itself out around it.
+  const external = album.isExternal === true;
 
   return (
     <Link href={`/album/${album.id}`} asChild>
@@ -44,9 +47,10 @@ export const AlbumCard = memo(function AlbumCard({ album, width = 150, onPress }
         <Text style={styles.title} numberOfLines={1}>
           {album.name}
         </Text>
-        {explicit || album.artist ? (
+        {explicit || external || album.artist ? (
           <View style={styles.subRow}>
             <ExplicitBadge status={album.explicitStatus} />
+            <ExternalBadge isExternal={album.isExternal} />
             {album.artist ? (
               <Text style={styles.artist} numberOfLines={1}>
                 {album.artist}

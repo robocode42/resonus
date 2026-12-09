@@ -5,7 +5,7 @@
  */
 import { Link } from 'expo-router';
 import { memo } from 'react';
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { COVER, coverArtUrl, type Artist } from '@/api/data';
 import { fontSize, lineHeight, spacing, themed, useTheme } from '@/theme';
@@ -13,6 +13,7 @@ import { haptic } from '@/lib/haptics';
 import { bump } from '@/lib/perfLog';
 import { openArtistMenu } from './ArtistMenuSheet';
 import { Cover } from './Cover';
+import { ExternalBadge } from './ExternalBadge';
 
 interface Props {
   artist: Artist;
@@ -37,9 +38,14 @@ export const ArtistCard = memo(function ArtistCard({ artist, width = 150 }: Prop
         }}
       >
         <Cover uri={cover} size={width} rounded />
-        <Text style={styles.name} numberOfLines={1}>
-          {artist.name}
-        </Text>
+        {/* The cloud rides along with the name, and a name long enough to be
+            cut gives way to it instead (the name's `flexShrink`). */}
+        <View style={styles.nameRow}>
+          <Text style={styles.name} numberOfLines={1}>
+            {artist.name}
+          </Text>
+          <ExternalBadge isExternal={artist.isExternal} />
+        </View>
       </Pressable>
     </Link>
   );
@@ -47,6 +53,7 @@ export const ArtistCard = memo(function ArtistCard({ artist, width = 150 }: Prop
 
 const styles = themed((colors) => ({
   container: { gap: spacing.xs, alignItems: 'center' },
+  nameRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   name: {
     color: colors.text,
     fontSize: fontSize.sm,
@@ -54,5 +61,7 @@ const styles = themed((colors) => ({
     fontWeight: '500',
     marginTop: spacing.xs,
     textAlign: 'center',
+    // Gives way to the badge instead of pushing it off the card.
+    flexShrink: 1,
   },
 }));
